@@ -1,0 +1,89 @@
+<div class="dashboard-layout">
+  <main class="main-content" style="font-family: sans-serif; padding: 50px">
+    <h1 style="text-align: center">Gestão da Oficina 🚗</h1>
+    <p style="text-align: center; color: green">Back-End e Front-End ligados com sucesso!</p>
+
+    <div
+      style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px"
+    >
+      <h2>Lista de Clientes</h2>
+      <button
+        (click)="openModal()"
+        style="
+          padding: 10px 20px;
+          background: #007bff;
+          color: white;
+          border: none;
+          cursor: pointer;
+          border-radius: 4px;
+        "
+      >
+        + Adicionar Cliente
+      </button>
+    </div>
+
+    <table
+      border="1"
+      cellpadding="10"
+      style="width: 100%; border-collapse: collapse; text-align: left"
+    >
+      <thead style="background-color: #333; color: white">
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of customers; track customer.id) {
+          <tr>
+            <td>{{ customer.id }}</td>
+            <td>
+              <b>{{ customer.name }}</b>
+            </td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone }}</td>
+            <td>
+              <button
+                (click)="editCustomer(customer)"
+                style="
+                  padding: 5px 10px;
+                  background: #28a745;
+                  color: white;
+                  border: none;
+                  cursor: pointer;
+                  border-radius: 4px;
+                  margin-right: 5px;
+                "
+              >
+                Edit
+              </button>
+              <button
+                (click)="deleteCustomer(customer.id)"
+                style="
+                  padding: 5px 10px;
+                  background: #dc3545;
+                  color: white;
+                  border: none;
+                  cursor: pointer;
+                  border-radius: 4px;
+                "
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" style="text-align: center">Não existem clientes na base de dados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </main>
+</div>
+@if (isModalOpen) {
+  <app-customer-dialog (closeModal)="closeModal()"(customerAdded)="onCustomerAdded($event)" [customerToEdit]="selectedCustomer"></app-customer-dialog>
+}

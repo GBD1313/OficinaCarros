@@ -1,0 +1,14 @@
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  background-color: #f4f6f9;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  
+  /* AS DUAS LINHAS MÁGICAS: */
+  margin-left: 250px; /* <-- Põe aqui a largura exata da tua sidebar! */
+  width: calc(100% - 250px); /* <-- Impede que a tabela fuja para fora do ecrã na direita */
+}
